@@ -74,8 +74,15 @@ func (b *HashBag) Get(name string) string {
 	return b.sums[name]
 }
 
+// GrowHash appends extra to dst and returns a slice that does not alias the
+// caller's digest buffer. append would reuse dst's backing array whenever dst
+// has spare capacity, so writes to the returned slice would write through into
+// the caller's buffer. Allocate an independent slice and copy instead.
 func GrowHash(dst []byte, extra byte) []byte {
-	return append(dst, extra)
+	out := make([]byte, len(dst)+1)
+	copy(out, dst)
+	out[len(dst)] = extra
+	return out
 }
 
 func WrapSuiteDenied(op, suite string) error {
