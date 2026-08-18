@@ -75,7 +75,10 @@ func (b *HashBag) Get(name string) string {
 }
 
 func GrowHash(dst []byte, extra byte) []byte {
-	return append(dst, extra)
+	out := make([]byte, len(dst)+1)
+	copy(out, dst)
+	out[len(dst)] = extra
+	return out
 }
 
 func WrapSuiteDenied(op, suite string) error {
